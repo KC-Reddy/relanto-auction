@@ -236,3 +236,10 @@ body > main { flex: 1 0 auto; }
 .sc-hit .bt-blade { fill: #e6bd7e; stroke: #b88646; stroke-width: 1.4; }
 .sc-hit .bt-spine { fill: none; stroke: #c99a58; stroke-width: 1.4; stroke-linecap: round; }
 .sc-hit .bat { transform: rotate(10deg); }
+
+/* ---------- small screens: no sideways scroll, board header wraps ---------- */
+html, body { overflow-x: clip; }
+@media (max-width: 700px) {
+  .screen-bar { flex-wrap: wrap; gap: var(--space-3); }
+  .screen-bar .panel-row { flex-wrap: wrap; }
+}
