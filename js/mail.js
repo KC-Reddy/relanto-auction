@@ -8,12 +8,18 @@ const ADMIN_KEY_STORE = "relanto-admin-key";
 
 export const mailIsLive = () => Boolean(MAIL_ENDPOINT);
 
-/* The admin key lives only in this tab's session storage. It is never saved in the repo. */
+/* The admin key is saved in this browser (it survives sign-out and closing the tab). It is never saved in the repo. */
 export function getAdminKey() {
-  try { return sessionStorage.getItem(ADMIN_KEY_STORE) || ""; } catch { return ""; }
+  try {
+    const kept = localStorage.getItem(ADMIN_KEY_STORE);
+    if (kept) return kept;
+    const old = sessionStorage.getItem(ADMIN_KEY_STORE) || ""; // key typed before this change
+    if (old) localStorage.setItem(ADMIN_KEY_STORE, old);
+    return old;
+  } catch { return ""; }
 }
 export function setAdminKey(key) {
-  try { sessionStorage.setItem(ADMIN_KEY_STORE, key); } catch { /* private mode */ }
+  try { localStorage.setItem(ADMIN_KEY_STORE, key.trim()); } catch { /* private mode */ }
 }
 
 export function readOutbox() {
