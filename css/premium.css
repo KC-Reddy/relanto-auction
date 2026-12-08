@@ -243,3 +243,10 @@ html, body { overflow-x: clip; }
   .screen-bar { flex-wrap: wrap; gap: var(--space-3); }
   .screen-bar .panel-row { flex-wrap: wrap; }
 }
+
+/* ---------- results: all players table ---------- */
+.pool-wrap { overflow-x: auto; margin-top: var(--space-3); }
+.pool-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
+.pool-table th, .pool-table td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: top; }
+.pool-table th { font-weight: 600; white-space: nowrap; }
+.pool-table td:nth-child(5) { white-space: nowrap; }
